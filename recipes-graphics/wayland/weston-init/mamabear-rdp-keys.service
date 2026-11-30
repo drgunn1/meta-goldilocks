@@ -1,0 +1,14 @@
+[Unit]
+Description=Create the TLS key for Weston RDP screen sharing
+# Runs once per board (first boot after flashing), so each board gets its own key
+ConditionPathExists=!/etc/freerdp/keys/server.key
+Before=weston.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/mkdir -p /etc/freerdp/keys
+ExecStart=/usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj /CN=%H -keyout /etc/freerdp/keys/server.key -out /etc/freerdp/keys/server.crt
+ExecStart=/bin/chmod 600 /etc/freerdp/keys/server.key
+
+[Install]
+WantedBy=multi-user.target
