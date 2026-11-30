@@ -8,6 +8,8 @@ SRC_URI:append = " \
     file://0001-Add-NXP-UWB-drivers-for-the-SR1xx-UWB-radio-in-the-M.patch \
     file://0001-add-support-for-On-Semi-AR0830-image-sensor-on-Cyclo.patch \
     file://0001-arm64-dts-freescale-build-fdc-mamabear-device-trees.patch \
+    file://0001-fbcon-show-one-centered-boot-logo-by-default.patch \
+    file://logo_mamabear_clut224.ppm \
     file://fdc-mamabear.dts \
     file://fdc-mamabear-rpi-7in-panel.dts \
     file://fdc-mamabear-ar0144.dts \
@@ -33,6 +35,8 @@ do_override_files () {
     for dts in fdc-mamabear fdc-mamabear-rpi-7in-panel fdc-mamabear-rpi-7in-panel-imx219cam fdc-mamabear-ar0144 fdc-mamabear-ar0830; do
         install -Dm 0644 ${UNPACKDIR}/${dts}.dts ${S}/arch/arm64/boot/dts/freescale/${dts}.dts
     done
+    # boot logo: Future logo (from recipes-core/psplash) in place of the penguins
+    install -m 0644 ${UNPACKDIR}/logo_mamabear_clut224.ppm ${S}/drivers/video/logo/logo_linux_clut224.ppm
     if [ "${MAMABEAR_DDR_SIZE}" = "4GB" ]; then
         install -m 0644 ${UNPACKDIR}/fdc-mamabear-ddr-4gb.dtsi ${S}/arch/arm64/boot/dts/freescale/fdc-mamabear-ddr-4gb.dtsi
         echo '#include "fdc-mamabear-ddr-4gb.dtsi"' >> ${S}/arch/arm64/boot/dts/freescale/fdc-mamabear.dts
