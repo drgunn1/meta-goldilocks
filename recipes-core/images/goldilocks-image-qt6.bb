@@ -69,3 +69,13 @@ PACKAGECONFIG:append:pn-gstreamer1.0-plugins-base = " opus "
 IMAGE_INSTALL += "rsync"
 
 IMAGE_INSTALL:remove = "linux-firmware-nxp89xx"
+
+# systemd-networkd manages no interface on Mamabear (WiFi is brought up by
+# wpa_supplicant from bt-setup.sh), so systemd-networkd-wait-online can never
+# succeed and holds network-online.target - and with it mosquitto and
+# mamabear-app - for its full 2 minute timeout. Mask it.
+ROOTFS_POSTPROCESS_COMMAND += "mamabear_mask_wait_online"
+mamabear_mask_wait_online () {
+    install -d ${IMAGE_ROOTFS}${sysconfdir}/systemd/system
+    ln -sf /dev/null ${IMAGE_ROOTFS}${sysconfdir}/systemd/system/systemd-networkd-wait-online.service
+}
