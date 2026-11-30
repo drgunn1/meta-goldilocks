@@ -1,0 +1,13 @@
+# Settings for mamabear-mic.service (/opt/mamabear/bin/mic-level.py)
+
+# MICFIL microphone gain, 0..13 (about 6 dB per step; 14+ gives unreliable data)
+MIC_RANGE=8
+
+# dB added to the measured dBFS level to give an approximate dB SPL.
+# Calibrate with an SPL meter next to the board:
+#   MIC_CAL_DB = MIC_CAL_DB + (meter reading - published reading)
+# Recalibrate if MIC_RANGE is changed.
+MIC_CAL_DB=110
+
+# Seconds of audio per published reading
+MIC_INTERVAL=1.0

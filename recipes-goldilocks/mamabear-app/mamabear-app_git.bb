@@ -22,6 +22,8 @@ SRC_URI = "\
     file://filter_btctl.py \
     file://mamabear-ble.conf \
     file://mic-publisher.sh \
+    file://mic-level.py \
+    file://mamabear-mic.default \
     file://start-mama.sh \
     file://stop-mama.sh \
     file://camera.py \
@@ -63,6 +65,10 @@ RDEPENDS:${PN} = "\
     liberation-fonts \
     mosquitto \
     mosquitto-clients \
+    alsa-utils-amixer \
+    alsa-utils-arecord \
+    python3-core \
+    python3-numpy \
     qtdeclarative-qmlplugins \
     sox \
 "
@@ -78,6 +84,9 @@ do_install() {
     install -m 0755 ${UNPACKDIR}/bt-setup.sh ${D}/opt/mamabear/bin/
     install -m 0755 ${UNPACKDIR}/filter_btctl.py ${D}/opt/mamabear/bin/
     install -m 0755 ${UNPACKDIR}/mic-publisher.sh ${D}/opt/mamabear/bin/
+    install -m 0755 ${UNPACKDIR}/mic-level.py ${D}/opt/mamabear/bin/
+    install -d ${D}${sysconfdir}/default
+    install -m 0644 ${UNPACKDIR}/mamabear-mic.default ${D}${sysconfdir}/default/mamabear-mic
     install -d ${D}/etc/
     install -m 0644 ${UNPACKDIR}/mamabear-ble.conf ${D}/etc/
     install -m 0755 ${UNPACKDIR}/start-mama.sh ${D}/opt/mamabear/bin/
