@@ -1,0 +1,9 @@
+# Options for librespot.service. See `librespot --help` or
+# https://github.com/librespot-org/librespot/wiki/Options
+# Values are split on spaces, so use names without spaces.
+#
+# --name     name shown in the Spotify app's device list
+# --device   ALSA output; selected by card name because card numbers change
+#            between boots. TSCS42A2 is the on-board headphone/speaker codec.
+# --cache    keeps the login and audio cache in the service's CacheDirectory
+LIBRESPOT_ARGS="--name Mamabear --device-type speaker --bitrate 320 --backend alsa --device plughw:CARD=TSCS42A2Soundca,DEV=0 --cache /var/cache/librespot --enable-volume-normalisation --initial-volume 75"

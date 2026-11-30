@@ -26,6 +26,7 @@ IMAGE_INSTALL:append = "\
     htop \
     i2c-tools \
     libopus \
+    librespot \
     make \
     mamabear-app \
     nodejs \
