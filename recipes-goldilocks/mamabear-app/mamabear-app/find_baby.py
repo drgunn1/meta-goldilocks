@@ -19,6 +19,7 @@ class BabyBearFinder(Gtk.Window):
         self.status_label = Gtk.Label(label="Click 'Scan' to search for Baby Bear\n Please ensure your BabyBear is turned on.")
         self.scan_button = Gtk.Button(label="Scan for Baby Bear")
         self.scan_button.connect("clicked", self.on_scan_clicked)
+        self.found = False
 
         # Layout
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -33,15 +34,20 @@ class BabyBearFinder(Gtk.Window):
         self.add(box)
 
     def on_scan_clicked(self, widget):
+        if self.found:
+            self.close()
+            return
         self.status_label.set_text("Scanning for Baby Bear...")
         self.scan_button.set_sensitive(False)
         threading.Thread(target=self.run_scan, daemon=True).start()
 
     def run_scan(self):
         try:
-            # Run bluetoothctl scan
-            cmd = ["bluetoothctl", "--timeout", "10", "devices"]
-            result = subprocess.run(cmd, capture_output=True, text=True)
+            # Scan for 10 seconds, then list the devices BlueZ found
+            subprocess.run(["bluetoothctl", "--timeout", "10", "scan", "on"],
+                           capture_output=True)
+            result = subprocess.run(["bluetoothctl", "devices"],
+                                    capture_output=True, text=True)
             raw_output = result.stdout
 
             # Debug print to console
@@ -60,9 +66,9 @@ class BabyBearFinder(Gtk.Window):
             if mac_address:
                 with open(OUTPUT_FILE, "w") as f:
                     f.write("MAMABEAR_BLE_MAC=")
-                    f.write(mac_address)
-                GLib.idle_add(self.status_label.set_text,
-                              f"Found Baby Bear: {mac_address}\nSaved to {OUTPUT_FILE}\nPlease close this window.")
+                    f.write(mac_address + "\n")
+                GLib.idle_add(self.show_found, mac_address)
+                return
             else:
                 GLib.idle_add(self.status_label.set_text, "Baby Bear not found.\nPlease try again.")
 
@@ -70,6 +76,14 @@ class BabyBearFinder(Gtk.Window):
             GLib.idle_add(self.status_label.set_text, f"Error: {e}")
 
         GLib.idle_add(self.scan_button.set_sensitive, True)
+
+    def show_found(self, mac_address):
+        # Scan is done: report the result and turn the button into "Close"
+        self.found = True
+        self.status_label.set_text(f"Baby Bear was found!\n\n{mac_address}")
+        self.scan_button.set_label("Close")
+        self.scan_button.set_sensitive(True)
+        return False
 
 
 def main():
