@@ -24,7 +24,7 @@ expect "Agent registered"
 while { 1 } {
 	send -- "disconnect $device\r"
 	expect {
-		"Successful disconnected" { }
+		"Disconnection successful" { }
 		"not available" { }
 	}
 

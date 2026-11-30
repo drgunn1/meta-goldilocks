@@ -3,7 +3,7 @@
 BB_MAC="00:60:37:6B:C7:E8"
 
 # Setup BT driver and friends if needed
-/opt/mamabear/bin/bt-setup.sh
+#/opt/mamabear/bin/bt-setup.sh
 
 
 # bt-ble-expect.sh streams the output of bluetoothctl to stdout.

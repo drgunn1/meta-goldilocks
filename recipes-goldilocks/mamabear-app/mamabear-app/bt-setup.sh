@@ -3,7 +3,7 @@
 # Load the BT driver and setup BT services
 
 wpa_supplicant -B -Dnl80211 -imlan0 -c /etc/wpa_supplicant.conf
-
+udhcpc -i mlan0
 
 systemctl start bluetooth.service
 
