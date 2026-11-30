@@ -19,7 +19,6 @@ SRC_URI = "\
     file://lightbulb-matter.sh \
     file://thermostat-matter.sh \
     file://librespot \
-    file://credentials.json \
 "
 
 
@@ -42,7 +41,6 @@ do_install () {
     install -m 0644 ${UNPACKDIR}/bluetooth.service ${D}${sysconfdir}/sdc
     install -m 0644 ${UNPACKDIR}/uwb_api.zip.txt ${D}${sysconfdir}/sdc
     install -m 0644 ${UNPACKDIR}/librespot ${D}${sysconfdir}/sdc
-    install -m 0644 ${UNPACKDIR}/credentials.json ${D}${sysconfdir}/sdc
 }
 
 S = "${UNPACKDIR}"
